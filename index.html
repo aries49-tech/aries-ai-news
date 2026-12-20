@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>AI 應用軟體新聞互動網頁</title>
+<title>AI 應用軟體新聞互動網頁（2026-12-20）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -129,10 +129,10 @@
 <div class="wrap">
 
   <header class="hero">
-    <span class="date-badge">2026 年 12 月 17–19 日彙整｜新聞日期 12/14–18｜15 則</span>
-    <h1>AI 應用軟體新聞互動網頁</h1>
-    <p class="trend"><b>趨勢：</b>AI 正走向即時看、聽、說，並深入辦公與影音創作。</p>
-    <p class="conclusion"><b>結論：</b>先試免費的 Gemini Live、Alt+G、Canva Dream Lab、Google Vids；留意 Gemini for Home 不能改回、Gems 附檔可能沒搬完整。</p>
+    <span class="date-badge">2026 年 12 月 20 日整理｜新聞日期 12/17–18｜4 則</span>
+    <h1>AI 應用軟體新聞互動網頁（2026-12-20）</h1>
+    <p class="trend"><b>趨勢：</b>AI 助理正走進電腦、手錶與行銷工作流程，同時開始把對話興趣分享給社群平台。</p>
+    <p class="conclusion"><b>結論：</b>ChatGPT Plus 用戶可把握 Skydive 每週免費 1 小時試用（至 2027/1/2）；Muse 用戶記得檢查 Interests 設定，決定要不要分享興趣摘要。</p>
   </header>
 
   <div class="controls" id="controls">
@@ -160,7 +160,7 @@
 
   <div class="empty" id="empty" hidden>
     <p>沒有符合的新聞。</p>
-    <button class="clear-btn" id="empty-clear" type="button">清除篩選，看全部 15 則</button>
+    <button class="clear-btn" id="empty-clear" type="button">清除篩選，看全部 4 則</button>
   </div>
 
 </div>
@@ -190,105 +190,33 @@ var ACCESS = [
 
 /* point 為完整功能說明，taiwan 為台灣／方案；planClass 決定短標顏色，access 對應方案篩選 */
 var NEWS = [
-  /* Google（8） */
-  { comp:"google", soft:"Google Gemini", softColor:"#0d3a7d", cat:"live", date:"12/15–16",
-    title:"Gemini Live 大升級＋Gemini Live 1",
-    point:"手機 Gemini App 的即時語音換上新模型，可邊聊天邊交辦多項任務、用相機或螢幕分享請它處理眼前事物，掛斷後也能在背景繼續做；寄信、改共用文件等重要動作會先問你確認。",
-    taiwan:"Android／iOS 免費陸續推送，限 18 歲以上，部分功能可能需要另外設定或訂閱。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"TalkAndroid", url:"https://www.talkandroid.com/541090-gemini-live-1-gemini-live-duplex-1/" },
-  { comp:"google", soft:"Google Gemini", softColor:"#0d3a7d", cat:"daily", date:"12/16 起",
-    title:"Gemini Windows 版 Alt+G 迷你聊天",
-    point:"工作時按 Alt+G 就能叫出 Gemini 小視窗，不必切換主程式；可分享目前應用程式視窗，請它一步步指導或檢查內容；授權本機資料夾後，還能整理和編輯檔案。",
-    taiwan:"迷你聊天與視窗分享全球推出包含台灣，屬免費更新；資料夾只開放真正需要的就好。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Gadgets 360", url:"https://www.gadgets360.com/ai/news/google-gemini-desktop-update-computer-use-window-sharing-mac-windows-12471424" },
-  { comp:"google", soft:"Google Gemini", softColor:"#0d3a7d", cat:"daily", date:"12/18",
-    title:"Gemini Helium 進入 Gemini App",
-    point:"主打速度的新模型，處理多步驟任務、整理筆記、比較選項和複雜問題更快、更穩定，一般使用者不用自己選，Gemini App 會逐步套用。",
-    taiwan:"全球陸續推出，Gemini App 所有使用者都能用；Google 搜尋 AI Mode 限 Google AI Pro／Ultra。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Google 官方部落格", url:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" },
-  { comp:"google", soft:"Google Gemini", softColor:"#0d3a7d", cat:"daily", date:"12/17",
-    title:"Gemini 個人帳號 Gems 移除、改成 skills",
-    point:"自訂 Gem 會自動重建成 skill，在一般對話輸入 / 加名稱就能呼叫，也可多個 skill 一起用；音訊、影片、舊版 Office 檔和壓縮檔等不支援檔案不會跟著搬過去，建議檢查轉換後的內容與附檔是否完整。",
-    taiwan:"個人帳號、18 歲以上適用；工作帳號 2027 年 3 月、教育帳號 6 月才轉換。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Google 說明中心", url:"https://support.google.com/gemini/answer/18560919" },
-  { comp:"google", soft:"Gemini for Home", softColor:"#0d3a7d", cat:"daily", date:"12/15",
-    title:"Gemini for Home 台灣早期體驗",
-    point:"台灣是首波，Google Home／Nest 可用繁體中文 Gemini 取代舊 Google Assistant，基本語音功能免費，舊 Home Mini 也在支援範圍。注意：要在 Google Home App 主動開啟，整個住家切換後不能改回去，先想清楚再開。",
-    taiwan:"台灣首波早期體驗，基本語音功能免費；切換後不能改回。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Mashdigi", url:"https://mashdigi.com/intl/en/traditional-chinese-siri-ai-gemini-live-ios-27-3/" },
-  { comp:"google", soft:"Google Vids", softColor:"#e84e8a", cat:"create", date:"12/16 公告",
-    title:"Google Vids 免費影片額度提高",
-    point:"2027 年 1 月 31 日前最多可免費生成 25 支 AI 影片，原本每月只有 4 次；適合做教學短片、活動影片或年度回顧，不用另外付費。",
-    taiwan:"個人 Google 帳號與 Workspace 帳號適用，官方未列地區限制，台灣實際額度登入後確認。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Google 官方部落格", url:"https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/" },
-  { comp:"google", soft:"Google Flow Music", softColor:"#12b76a", cat:"create", date:"12/15",
-    title:"Lyria 4 AI 音樂模型",
-    point:"把哼的旋律或錄音變成完整歌曲，可只改某一段歌詞或某個樂器、不必整首重做，最長約 5 分鐘，生成音樂帶 SynthID 浮水印可辨識為 AI 製作。",
-    taiwan:"已在 Google Flow Music 上線；Gemini App 內是 Google AI Ultra 預覽，台灣以帳號顯示為準。",
+  /* OpenAI（3） */
+  { comp:"openai", soft:"ChatGPT Skydive", softColor:"#0f9d76", cat:"daily", date:"12/18",
+    title:"ChatGPT Skydive 登上 Windows，Plus 每週免費試用 1 小時",
+    point:"Skydive 是 ChatGPT 的電腦操作模式：你用說的或打字交代任務，它能看著螢幕，在 App 與網站裡幫你點按、輸入與切換視窗，一步步把事情做完；12 月 18 日起除了 Mac，也能在 Windows 版 ChatGPT 桌面 App 使用，更新 App 後點側邊欄下方的 Skydive 圖示即可開始。操作時仍建議盯著畫面，重要步驟自己確認，不要讓它在沒人看管下送出表單或付款。",
+    taiwan:"台灣不在排除名單內（排除歐洲經濟區、英國、瑞士的 Plus 用戶）；ChatGPT Plus 與 Business Standard 用戶在 2027 年 1 月 2 日前每週可免費試用最多 1 小時，分批開放，沒看到圖示請先更新 App 再等推送；試用結束後需 Pro 或 Business Premium 方案。",
     plan:"付費", planClass:"paid", access:["paid"],
-    source:"Google 官方部落格", url:"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" },
-  { comp:"google", soft:"Gemini Notebook", softColor:"#b54708", cat:"learn", date:"12/16",
-    title:"Gemini Notebook（原 NotebookLM）沉浸式語音摘要",
-    point:"Immersive 格式不只是兩位主持人聊天，還能加入音樂、音效、最多 10 位說話者，支援 80 多種語言與口音；適合把筆記做成紀錄片式旁白或語言課程。",
-    taiwan:"beta，未來幾週陸續開放，台灣帳號確切日期未公布。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"9to5Google", url:"https://9to5google.com/2026/12/16/gemini-notebook-immersive-audio-overviews/" },
-
-  /* Anthropic（4） */
-  { comp:"anthropic", soft:"Claude", softColor:"#ff7a1a", cat:"live", date:"12/17",
-    title:"Claude quick write＋手機即時翻譯",
-    point:"在電腦其他 App 或網站按住快捷鍵說話，文字直接出現在游標處，Claude 能整理口語、起草或改寫選取文字；手機可共用一支手機，讓 Claude 出聲翻譯雙方對話。",
-    taiwan:"quick write 為 beta，Free、Pro、Max、Ultra 可用；即時翻譯限 Pro、Max、Ultra；語音聽寫擴大到 60 種語言、語音模式 50 種。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Anthropic", url:"https://claude.com/resources/articles/talk-instead-of-type" },
-  { comp:"anthropic", soft:"Claude", softColor:"#ff7a1a", cat:"daily", date:"12/14",
-    title:"Claude 手機主畫面小工具",
-    point:"用一句話描述想要的資訊，Claude 做成 iPhone／iPad／Android 主畫面小工具，約每 15–60 分鐘更新。",
-    taiwan:"限 Pro／Max／Ultra，製作和更新都占用方案額度，每個小工具每天最多向 Claude 詢問 30 次。",
+    source:"OpenAI 官方公告", url:"https://openai.com/index/meet-skydive/" },
+  { comp:"openai", soft:"ChatGPT Dot", softColor:"#0f9d76", cat:"daily", date:"12/17–18",
+    title:"ChatGPT Dot 登上 Apple Watch，還能管提醒與燈光",
+    point:"OpenAI 推出第一個 Apple Watch 版 ChatGPT App，專門用來和你的個人助理 Dot 聯絡：在手錶上看 Dot 的訊息、用打字或語音回覆，也能直接打語音電話給它，錶面上還能放快捷按鈕一按就聊。同時間 Dot 也能連接 iPhone 的「提醒事項、家庭、聯絡人、時鐘」，幫你加提醒、開關家裡燈光、設鬧鐘；Mac 版則可把 Dot 放到選單列隨時叫出。注意手錶上不能用一般 ChatGPT 對話，只能聯絡 Dot。",
+    taiwan:"需 ChatGPT Plus、Pro 或 Business 方案與已設定好的 Dot，Apple Watch 需 watchOS 26 以上並搭配最新版 iPhone ChatGPT App；官方說支援地區可用，台灣實際開放以帳號顯示為準。",
     plan:"付費", planClass:"paid", access:["paid"],
-    source:"TechRepublic", url:"https://www.techrepublic.com/article/news-claude-custom-iphone-widgets-how-to/" },
-  { comp:"anthropic", soft:"Claude", softColor:"#ff7a1a", cat:"office", date:"12/16",
-    title:"Claude for Outlook、Word、PowerPoint 升級",
-    point:"Outlook 可整理未讀信、起草回覆並記住你的寫作偏好；Word 修訂集中列出方便逐項接受或拒絕；PowerPoint 可同時製作多頁並較能遵循既有範本。",
-    taiwan:"需要付費 Claude 方案，Outlook 信箱須為 Microsoft 365 Exchange Online；官方未列地區，台灣安裝前先確認。",
+    source:"OpenAI 說明中心", url:"https://help.openai.com/en/articles/20001746-using-your-dot-on-apple-watch" },
+  { comp:"openai", soft:"ChatGPT for Marketing", softColor:"#0f9d76", cat:"office", date:"12/18",
+    title:"ChatGPT for Marketing：串連 Canva 等約 50 種行銷工具",
+    point:"這是 ChatGPT 裡的行銷工作外掛：先把品牌規範、顧客研究與過去活動放進專屬空間，再串連 Canva、Notion、Slack、HubSpot、Mailchimp 等約 50 種常用工具，就能在同一個對話裡從研究顧客、寫企劃與文案、做設計圖與短影片，一路到寄信、發文與看成效。適合做社群經營、活動宣傳與小店行銷的人，省下在多個網站之間複製貼上的時間；連接工具前先想清楚哪些資料要給它看，公司帳號可能需要管理員先開啟。",
+    taiwan:"全球分批開放給 Plus、Pro、Business、Enterprise 與 Edu 用戶（網頁版與 Mac 版），免費版與 Go 暫不支援；個別工具在台灣是否可用依帳號與地區而定，連接的工具本身若要付費仍照原方案收費。",
     plan:"付費", planClass:"paid", access:["paid"],
-    source:"Anthropic", url:"https://claude.com/resources/articles/claude-for-microsoft-365-enterprise" },
-  { comp:"anthropic", soft:"Claude", softColor:"#ff7a1a", cat:"office", date:"12/17",
-    title:"Claude Sheets 與 Whiteboards 正式推出",
-    point:"一句話請 Claude 做預算表、追蹤表或財務模型，生成後可和 Claude 一起編輯；Whiteboards 是共同腦力激盪白板，可把便條分組再轉成文件或簡報。",
-    taiwan:"分批開放到包含 Free 在內的所有方案；免費版 Whiteboards 不能用連結或邀請分享。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Claude 官方更新", url:"https://claude.com/changelog/claude-sheets-is-generally-available" },
-
-  /* OpenAI（1） */
-  { comp:"openai", soft:"ChatGPT", softColor:"#0f9d76", cat:"live", date:"12/18",
-    title:"ChatGPT GPT-Live-1.2 即時視訊與螢幕分享",
-    point:"ChatGPT 能同時聽、說、看，把鏡頭對準家具、路標或菜單，它可以逐步指導、辨識或翻譯；也能分享手機螢幕，請它陪你操作 App 或填表單。",
-    taiwan:"Plus、Pro、Business、Enterprise 可在 iOS／Android 使用；Free 與 Go 沒有即時視訊。",
-    plan:"付費", planClass:"paid", access:["paid"],
-    source:"OpenAI", url:"https://openai.com/zh-Hant/index/introducing-gpt-live-1-2/" },
+    source:"OpenAI 官方公告", url:"https://openai.com/index/market-beyond-your-means/" },
 
   /* Meta（1） */
-  { comp:"meta", soft:"Meta Muse", softColor:"#7c5cff", cat:"create", date:"12/16",
-    title:"Muse Image 2／Video 2",
-    point:"Video 2 一次生成最長 30 秒、聲音與畫面同步的影片，也能延伸和串接場景；Image 2 強化生圖與修圖。",
-    taiwan:"進入 Muse、Instagram、Edits、WhatsApp 與 Messenger，帳號陸續推送，台灣不一定馬上看得到；一般使用者價格未公布。",
+  { comp:"meta", soft:"Meta Muse", softColor:"#7c5cff", cat:"daily", date:"12/18",
+    title:"Muse 新增 Interests：興趣摘要會分享給 Facebook／Instagram",
+    point:"Meta 在 Muse 推出 Interests 連接器：開啟後，Muse 會把你對話中提到的喜好與購物偏好整理成一份「興趣摘要」，分享給同一個 Meta 帳號下的 Facebook 與 Instagram，讓那邊的內容、購物推薦與日後的廣告更貼近你的興趣；Meta 說分享的只有摘要、不是完整對話內容，高度個人資訊會排除。你可以在 Muse 設定裡打開 Interests 查看摘要、請 Muse 修改或刪掉某一項、設定哪些可以分享，或直接斷開連接；新用戶若已有其他 Meta 個人檔案，預設是開啟的，現有用戶則由自己決定要不要開。",
+    taiwan:"未來幾天在多數地區分批推出，台灣確切日期未公布，請在 Muse 設定裡查看是否已出現 Interests；Meta 承諾 2027 年 3 月 31 日前不會用這份摘要投放個人化廣告，建議在那之前先檢查並整理自己的摘要，不想分享就斷開。",
     plan:"免費", planClass:"free", access:["free"],
-    source:"Meta", url:"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/amp/" },
-
-  /* Canva（1） */
-  { comp:"canva", soft:"Canva Dream Lab", softColor:"#00a4cc", cat:"create", date:"12/15",
-    title:"Canva Dream Lab 升級",
-    point:"在同一個地方選 15 種以上模型做圖片、影片和音訊，先做關鍵畫面、轉成影片，再回 Canva 加字幕與裁切。",
-    taiwan:"Free、Pro、Business 都能進，免費版可先試，生成額度依方案而定。",
-    plan:"免費", planClass:"free", access:["free"],
-    source:"Gadgets 360", url:"https://www.gadgets360.com/ai/news/canva-dream-lab-video-generation-models-openai-bytedance-features-12470786" }
+    source:"Muse 官方部落格", url:"https://muse.ai/blog/muse-interests-connector" }
 ];
 
 var state = { comp:"all", app:"all", access:"all", q:"" };

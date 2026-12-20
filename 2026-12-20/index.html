@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 應用軟體新聞互動網頁（2026-12-20）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#082452; --navy2:#0d3a7d; --ink:#14233d; --muted:#52637d;
+    --bg:#eaf0f9; --card:#ffffff; --line:#cfdaec;
+    --yellow:#ffd23f; --green:#12b76a; --orange:#ff7a1a;
+    --shadow:0 8px 24px rgba(8,36,82,.10); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#eef4ff; --muted:#b7c5dc; --bg:#071426; --card:#10233f; --line:#27436b;
+      --shadow:0 8px 24px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:18px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  a{color:var(--navy2)}
+  @media (prefers-color-scheme: dark){ a{color:#8fc1ff} }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- 頁首：標題、日期、趨勢、結論 ---------- */
+  .hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#fff;
+    margin:0 -18px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
+    border:34px solid rgba(255,210,63,.25)}
+  .hero>*{position:relative;z-index:1}
+  .date-badge{display:inline-block;background:var(--yellow);color:#231a00;font-weight:900;
+    font-size:1rem;line-height:1.5;padding:8px 14px;border-radius:12px;max-width:100%}
+  .hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,7vw,3rem);
+    line-height:1.25;margin:18px 0 12px}
+  .hero h1 .hl{color:var(--yellow)}
+  .trend{font-size:1.12rem;line-height:1.75;margin:0;color:#dbe7fb;max-width:44em}
+  .trend b{color:#fff}
+  .conclusion{margin:16px 0 0;background:rgba(255,210,63,.16);border:2px solid var(--yellow);
+    border-radius:14px;padding:12px 16px;font-size:1.08rem;font-weight:700;line-height:1.75;max-width:46em}
+  .conclusion b{color:var(--yellow)}
+
+  /* ---------- 篩選 ---------- */
+  .controls{background:var(--bg);padding:18px 0 12px;border-bottom:2px solid var(--line)}
+  @media (min-width:900px){ .controls{position:sticky;top:0;z-index:20} }
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-box{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);
+    border:2px solid var(--line);border-radius:14px;padding:0 14px}
+  .search-box:focus-within{border-color:var(--navy2)}
+  .search-box svg{flex:none}
+  .search-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+    min-height:50px;font-size:1.05rem;outline:none}
+  .clear-btn{background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:0 18px;font-weight:700;color:var(--ink)}
+  .filter-grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr 1fr;
+    grid-template-areas:"comp access" "app app"}
+  .comp-field{grid-area:comp} .app-field{grid-area:app} .access-field{grid-area:access}
+  .filter-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .filter-field span{font-weight:900;font-size:.95rem;line-height:1.4}
+  .filter-field select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;
+    background-color:var(--card);color:var(--ink);padding:0 38px 0 14px;font-weight:700;
+    appearance:none;-webkit-appearance:none;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%2352637d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center}
+  .filter-field select:focus{border-color:var(--navy2);outline:none}
+  @media (min-width:760px){
+    .filter-grid{grid-template-columns:1fr 1.4fr 1fr;grid-template-areas:"comp app access"}
+  }
+  .result-count{font-weight:900;margin:14px 0 0}
+  .result-count b{color:var(--orange);font-size:1.25rem}
+
+  /* ---------- 卡片 ---------- */
+  .comp-heading{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+  .comp-heading .dot{flex:none;width:20px;height:20px;border-radius:6px}
+  .comp-heading h2{margin:0;font-size:clamp(1.45rem,5.5vw,1.9rem);line-height:1.35}
+  .comp-heading .n{color:var(--muted);font-weight:700;white-space:nowrap}
+  .cards{display:grid;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 20px 16px;border-top:7px solid var(--comp,#0ea5c6);
+    display:flex;flex-direction:column}
+  .card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .date-chip{background:var(--navy);color:#fff;font-weight:900;border-radius:999px;
+    padding:3px 12px;font-size:.95rem;line-height:1.55}
+  .soft-tag{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.98rem;line-height:1.55}
+  .soft-tag .dot{flex:none;width:11px;height:11px;border-radius:50%}
+  .app-tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:3px 12px;
+    font-size:.92rem;font-weight:700;line-height:1.55;color:var(--ink);background:var(--bg);
+    border:2px solid var(--app,#0ea5c6);min-height:36px}
+  .app-tag .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--app,#0ea5c6)}
+  .app-tag:hover{text-decoration:underline}
+  .card h3{margin:0 0 8px;font-size:clamp(1.2rem,5vw,1.4rem);line-height:1.45}
+  .card .point{margin:0;font-size:1.05rem;line-height:1.8}
+  .card .taiwan{margin:10px 0 0;font-size:1rem;line-height:1.75;color:var(--muted);flex:1}
+  .card .taiwan b{color:var(--ink)}
+  .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;
+    border-top:1.5px dashed var(--line);padding-top:14px}
+  .plan{border-radius:999px;padding:3px 12px;font-size:.95rem;font-weight:900;line-height:1.6;
+    border:1.5px solid currentColor}
+  .plan.free{color:#067647;background:rgba(18,183,106,.12)}
+  .plan.paid{color:#b54708;background:rgba(255,122,26,.13)}
+  @media (prefers-color-scheme: dark){
+    .plan.free{color:#5eeaa5}.plan.paid{color:#ffb26b}
+  }
+  .source-link{margin-left:auto;font-weight:900;text-decoration:none;white-space:nowrap;
+    display:inline-flex;align-items:center;min-height:44px}
+  .source-link:hover{text-decoration:underline}
+  .empty{background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);
+    padding:32px 22px;text-align:center;margin-top:28px}
+  .empty p{margin:0 0 14px;font-size:1.1rem;font-weight:700}
+  .empty[hidden]{display:none}
+
+  @media (min-width:760px){
+    .hero{border-radius:0 0 28px 28px;padding:42px 42px 34px}
+    .cards{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="date-badge">2026 年 12 月 20 日整理｜新聞日期 12/17–18｜4 則</span>
+    <h1>AI 應用軟體新聞互動網頁（2026-12-20）</h1>
+    <p class="trend"><b>趨勢：</b>AI 助理正走進電腦、手錶與行銷工作流程，同時開始把對話興趣分享給社群平台。</p>
+    <p class="conclusion"><b>結論：</b>ChatGPT Plus 用戶可把握 Skydive 每週免費 1 小時試用（至 2027/1/2）；Muse 用戶記得檢查 Interests 設定，決定要不要分享興趣摘要。</p>
+  </header>
+
+  <div class="controls" id="controls">
+    <div class="search-row">
+      <label class="search-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="搜尋：Google、翻譯、免費…" aria-label="搜尋新聞關鍵字">
+      </label>
+      <button class="clear-btn" id="clear" type="button">清除篩選</button>
+    </div>
+
+    <div class="filter-grid">
+      <label class="filter-field comp-field"><span>公司</span>
+        <select id="comp-select" aria-label="依軟體公司分類篩選"></select></label>
+      <label class="filter-field app-field"><span>應用</span>
+        <select id="app-select" aria-label="依應用分類篩選"></select></label>
+      <label class="filter-field access-field"><span>方案</span>
+        <select id="access-select" aria-label="依免費或付費篩選"></select></label>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </div>
+
+  <main id="list" aria-label="新聞列表"></main>
+
+  <div class="empty" id="empty" hidden>
+    <p>沒有符合的新聞。</p>
+    <button class="clear-btn" id="empty-clear" type="button">清除篩選，看全部 4 則</button>
+  </div>
+
+</div>
+
+<script>
+var CATEGORIES = [
+  { id:"live",   name:"即時語音、視訊與翻譯",       color:"#0ea5c6" },
+  { id:"daily",  name:"日常助理、個人化與智慧裝置", color:"#12b76a" },
+  { id:"office", name:"辦公與協作",                 color:"#ff7a1a" },
+  { id:"create", name:"圖片、影片、音樂與 3D 創作", color:"#7c5cff" },
+  { id:"learn",  name:"學習與內容整理",             color:"#e84e8a" }
+];
+
+var COMPANIES = [
+  { id:"google",    name:"Google",    color:"#0d3a7d" },
+  { id:"anthropic", name:"Anthropic", color:"#e8590c" },
+  { id:"openai",    name:"OpenAI",    color:"#0f9d76" },
+  { id:"meta",      name:"Meta",      color:"#0082fb" },
+  { id:"canva",     name:"Canva",     color:"#00a4cc" }
+];
+
+var ACCESS = [
+  { id:"all",     name:"全部" },
+  { id:"free",    name:"免費" },
+  { id:"paid",    name:"付費" }
+];
+
+/* point 為完整功能說明，taiwan 為台灣／方案；planClass 決定短標顏色，access 對應方案篩選 */
+var NEWS = [
+  /* OpenAI（3） */
+  { comp:"openai", soft:"ChatGPT Skydive", softColor:"#0f9d76", cat:"daily", date:"12/18",
+    title:"ChatGPT Skydive 登上 Windows，Plus 每週免費試用 1 小時",
+    point:"Skydive 是 ChatGPT 的電腦操作模式：你用說的或打字交代任務，它能看著螢幕，在 App 與網站裡幫你點按、輸入與切換視窗，一步步把事情做完；12 月 18 日起除了 Mac，也能在 Windows 版 ChatGPT 桌面 App 使用，更新 App 後點側邊欄下方的 Skydive 圖示即可開始。操作時仍建議盯著畫面，重要步驟自己確認，不要讓它在沒人看管下送出表單或付款。",
+    taiwan:"台灣不在排除名單內（排除歐洲經濟區、英國、瑞士的 Plus 用戶）；ChatGPT Plus 與 Business Standard 用戶在 2027 年 1 月 2 日前每週可免費試用最多 1 小時，分批開放，沒看到圖示請先更新 App 再等推送；試用結束後需 Pro 或 Business Premium 方案。",
+    plan:"付費", planClass:"paid", access:["paid"],
+    source:"OpenAI 官方公告", url:"https://openai.com/index/meet-skydive/" },
+  { comp:"openai", soft:"ChatGPT Dot", softColor:"#0f9d76", cat:"daily", date:"12/17–18",
+    title:"ChatGPT Dot 登上 Apple Watch，還能管提醒與燈光",
+    point:"OpenAI 推出第一個 Apple Watch 版 ChatGPT App，專門用來和你的個人助理 Dot 聯絡：在手錶上看 Dot 的訊息、用打字或語音回覆，也能直接打語音電話給它，錶面上還能放快捷按鈕一按就聊。同時間 Dot 也能連接 iPhone 的「提醒事項、家庭、聯絡人、時鐘」，幫你加提醒、開關家裡燈光、設鬧鐘；Mac 版則可把 Dot 放到選單列隨時叫出。注意手錶上不能用一般 ChatGPT 對話，只能聯絡 Dot。",
+    taiwan:"需 ChatGPT Plus、Pro 或 Business 方案與已設定好的 Dot，Apple Watch 需 watchOS 26 以上並搭配最新版 iPhone ChatGPT App；官方說支援地區可用，台灣實際開放以帳號顯示為準。",
+    plan:"付費", planClass:"paid", access:["paid"],
+    source:"OpenAI 說明中心", url:"https://help.openai.com/en/articles/20001746-using-your-dot-on-apple-watch" },
+  { comp:"openai", soft:"ChatGPT for Marketing", softColor:"#0f9d76", cat:"office", date:"12/18",
+    title:"ChatGPT for Marketing：串連 Canva 等約 50 種行銷工具",
+    point:"這是 ChatGPT 裡的行銷工作外掛：先把品牌規範、顧客研究與過去活動放進專屬空間，再串連 Canva、Notion、Slack、HubSpot、Mailchimp 等約 50 種常用工具，就能在同一個對話裡從研究顧客、寫企劃與文案、做設計圖與短影片，一路到寄信、發文與看成效。適合做社群經營、活動宣傳與小店行銷的人，省下在多個網站之間複製貼上的時間；連接工具前先想清楚哪些資料要給它看，公司帳號可能需要管理員先開啟。",
+    taiwan:"全球分批開放給 Plus、Pro、Business、Enterprise 與 Edu 用戶（網頁版與 Mac 版），免費版與 Go 暫不支援；個別工具在台灣是否可用依帳號與地區而定，連接的工具本身若要付費仍照原方案收費。",
+    plan:"付費", planClass:"paid", access:["paid"],
+    source:"OpenAI 官方公告", url:"https://openai.com/index/market-beyond-your-means/" },
+
+  /* Meta（1） */
+  { comp:"meta", soft:"Meta Muse", softColor:"#7c5cff", cat:"daily", date:"12/18",
+    title:"Muse 新增 Interests：興趣摘要會分享給 Facebook／Instagram",
+    point:"Meta 在 Muse 推出 Interests 連接器：開啟後，Muse 會把你對話中提到的喜好與購物偏好整理成一份「興趣摘要」，分享給同一個 Meta 帳號下的 Facebook 與 Instagram，讓那邊的內容、購物推薦與日後的廣告更貼近你的興趣；Meta 說分享的只有摘要、不是完整對話內容，高度個人資訊會排除。你可以在 Muse 設定裡打開 Interests 查看摘要、請 Muse 修改或刪掉某一項、設定哪些可以分享，或直接斷開連接；新用戶若已有其他 Meta 個人檔案，預設是開啟的，現有用戶則由自己決定要不要開。",
+    taiwan:"未來幾天在多數地區分批推出，台灣確切日期未公布，請在 Muse 設定裡查看是否已出現 Interests；Meta 承諾 2027 年 3 月 31 日前不會用這份摘要投放個人化廣告，建議在那之前先檢查並整理自己的摘要，不想分享就斷開。",
+    plan:"免費", planClass:"free", access:["free"],
+    source:"Muse 官方部落格", url:"https://muse.ai/blog/muse-interests-connector" }
+];
+
+var state = { comp:"all", app:"all", access:"all", q:"" };
+
+function catById(id){ for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===id) return CATEGORIES[i]; }
+function compById(id){ for (var i=0;i<COMPANIES.length;i++) if (COMPANIES[i].id===id) return COMPANIES[i]; }
+function countComp(id){ return NEWS.filter(function(n){return n.comp===id;}).length; }
+function countCat(id){ return NEWS.filter(function(n){return n.cat===id;}).length; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function buildSelect(el, items, key){
+  items.forEach(function(item){
+    var opt = document.createElement("option");
+    opt.value = item.id;
+    opt.textContent = item.name + (item.count!=null ? "（"+item.count+"）" : "");
+    el.appendChild(opt);
+  });
+  el.value = state[key];
+  el.addEventListener("change", function(){ state[key]=el.value; render(); });
+}
+buildSelect(document.getElementById("comp-select"),
+  [{id:"all", name:"全部公司", count:NEWS.length}].concat(
+    COMPANIES.map(function(c){ return {id:c.id, name:c.name, count:countComp(c.id)}; })), "comp");
+buildSelect(document.getElementById("app-select"),
+  [{id:"all", name:"全部應用", count:NEWS.length}].concat(
+    CATEGORIES.map(function(c){ return {id:c.id, name:c.name, count:countCat(c.id)}; })), "app");
+buildSelect(document.getElementById("access-select"),
+  [{id:"all", name:"全部方案"}].concat(ACCESS.slice(1)), "access");
+
+function syncSelects(){
+  document.getElementById("comp-select").value = state.comp;
+  document.getElementById("app-select").value = state.app;
+  document.getElementById("access-select").value = state.access;
+}
+
+function matches(n){
+  if (state.comp!=="all" && n.comp!==state.comp) return false;
+  if (state.app!=="all" && n.cat!==state.app) return false;
+  if (state.access!=="all" && n.access.indexOf(state.access)===-1) return false;
+  if (state.q){
+    var accessNames = n.access.map(function(id){
+      for (var i=0;i<ACCESS.length;i++) if (ACCESS[i].id===id) return ACCESS[i].name;
+      return "";
+    }).join(" ");
+    var hay = (n.title+" "+n.point+" "+n.taiwan+" "+n.plan+" "+n.date+" "+n.source+" "+
+      compById(n.comp).name+" "+n.soft+" "+catById(n.cat).name+" "+accessNames).toLowerCase();
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i=0;i<terms.length;i++) if (hay.indexOf(terms[i])===-1) return false;
+  }
+  return true;
+}
+
+function render(){
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  var shown = 0;
+  COMPANIES.forEach(function(c){
+    var items = NEWS.filter(function(n){ return n.comp===c.id && matches(n); });
+    if (!items.length) return;
+    shown += items.length;
+
+    var head = document.createElement("div");
+    head.className = "comp-heading";
+    head.innerHTML = '<span class="dot" style="background:'+c.color+'"></span><h2>'+esc(c.name)+
+      '</h2><span class="n">'+items.length+' 則</span>';
+    list.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "cards";
+    items.forEach(function(n){
+      var appCat = catById(n.cat);
+      var card = document.createElement("article");
+      card.className = "card";
+      card.style.setProperty("--comp", c.color);
+      card.innerHTML =
+        '<div class="card-meta"><span class="date-chip">'+esc(n.date)+'</span>'+
+        '<span class="soft-tag"><span class="dot" style="background:'+n.softColor+'" aria-hidden="true"></span>'+esc(n.soft)+'</span>'+
+        '<button type="button" class="app-tag" style="--app:'+appCat.color+'" '+
+          'aria-label="只看應用分類：'+esc(appCat.name)+'" title="點一下只看這個應用分類">'+
+          '<span class="dot" aria-hidden="true"></span>'+esc(appCat.name)+'</button></div>' +
+        '<h3>'+esc(n.title)+'</h3>' +
+        '<p class="point">'+esc(n.point)+'</p>' +
+        '<p class="taiwan"><b>台灣／方案：</b>'+esc(n.taiwan)+'</p>' +
+        '<div class="card-foot"><span class="plan '+n.planClass+'">'+esc(n.plan)+'</span>' +
+        '<a class="source-link" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.source)+' ↗</a></div>';
+      card.querySelector(".app-tag").addEventListener("click", function(){
+        state.app = n.cat; syncSelects(); render();
+        document.getElementById("controls").scrollIntoView({behavior:"smooth"});
+      });
+      grid.appendChild(card);
+    });
+    list.appendChild(grid);
+  });
+
+  document.getElementById("empty").hidden = shown>0;
+  document.getElementById("result-count").innerHTML =
+    "顯示 <b>"+shown+"</b> ／ "+NEWS.length+" 則";
+}
+
+document.getElementById("search").addEventListener("input", function(e){
+  state.q = e.target.value.trim(); render();
+});
+function clearAll(){
+  state = { comp:"all", app:"all", access:"all", q:"" };
+  document.getElementById("search").value = "";
+  syncSelects(); render();
+}
+document.getElementById("clear").addEventListener("click", clearAll);
+document.getElementById("empty-clear").addEventListener("click", clearAll);
+
+render();
+</script>
+</body>
+</html>
