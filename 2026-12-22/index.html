@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 應用軟體新聞互動網頁（2026-12-22）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#082452; --navy2:#0d3a7d; --ink:#14233d; --muted:#52637d;
+    --bg:#eaf0f9; --card:#ffffff; --line:#cfdaec;
+    --yellow:#ffd23f; --green:#12b76a; --orange:#ff7a1a;
+    --shadow:0 8px 24px rgba(8,36,82,.10); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#eef4ff; --muted:#b7c5dc; --bg:#071426; --card:#10233f; --line:#27436b;
+      --shadow:0 8px 24px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:18px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  a{color:var(--navy2)}
+  @media (prefers-color-scheme: dark){ a{color:#8fc1ff} }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- 頁首：標題、日期、趨勢、結論 ---------- */
+  .hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#fff;
+    margin:0 -18px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
+    border:34px solid rgba(255,210,63,.25)}
+  .hero>*{position:relative;z-index:1}
+  .date-badge{display:inline-block;background:var(--yellow);color:#231a00;font-weight:900;
+    font-size:1rem;line-height:1.5;padding:8px 14px;border-radius:12px;max-width:100%}
+  .hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,7vw,3rem);
+    line-height:1.25;margin:18px 0 12px}
+  .hero h1 .hl{color:var(--yellow)}
+  .trend{font-size:1.12rem;line-height:1.75;margin:0;color:#dbe7fb;max-width:44em}
+  .trend b{color:#fff}
+  .conclusion{margin:16px 0 0;background:rgba(255,210,63,.16);border:2px solid var(--yellow);
+    border-radius:14px;padding:12px 16px;font-size:1.08rem;font-weight:700;line-height:1.75;max-width:46em}
+  .conclusion b{color:var(--yellow)}
+
+  /* ---------- 篩選 ---------- */
+  .controls{background:var(--bg);padding:18px 0 12px;border-bottom:2px solid var(--line)}
+  @media (min-width:900px){ .controls{position:sticky;top:0;z-index:20} }
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-box{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);
+    border:2px solid var(--line);border-radius:14px;padding:0 14px}
+  .search-box:focus-within{border-color:var(--navy2)}
+  .search-box svg{flex:none}
+  .search-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+    min-height:50px;font-size:1.05rem;outline:none}
+  .clear-btn{background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:0 18px;font-weight:700;color:var(--ink)}
+  .filter-grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr 1fr;
+    grid-template-areas:"comp access" "app app"}
+  .comp-field{grid-area:comp} .app-field{grid-area:app} .access-field{grid-area:access}
+  .filter-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .filter-field span{font-weight:900;font-size:.95rem;line-height:1.4}
+  .filter-field select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;
+    background-color:var(--card);color:var(--ink);padding:0 38px 0 14px;font-weight:700;
+    appearance:none;-webkit-appearance:none;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%2352637d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center}
+  .filter-field select:focus{border-color:var(--navy2);outline:none}
+  @media (min-width:760px){
+    .filter-grid{grid-template-columns:1fr 1.4fr 1fr;grid-template-areas:"comp app access"}
+  }
+  .result-count{font-weight:900;margin:14px 0 0}
+  .result-count b{color:var(--orange);font-size:1.25rem}
+
+  /* ---------- 卡片 ---------- */
+  .comp-heading{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+  .comp-heading .dot{flex:none;width:20px;height:20px;border-radius:6px}
+  .comp-heading h2{margin:0;font-size:clamp(1.45rem,5.5vw,1.9rem);line-height:1.35}
+  .comp-heading .n{color:var(--muted);font-weight:700;white-space:nowrap}
+  .cards{display:grid;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 20px 16px;border-top:7px solid var(--comp,#0ea5c6);
+    display:flex;flex-direction:column}
+  .card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .date-chip{background:var(--navy);color:#fff;font-weight:900;border-radius:999px;
+    padding:3px 12px;font-size:.95rem;line-height:1.55}
+  .soft-tag{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.98rem;line-height:1.55}
+  .soft-tag .dot{flex:none;width:11px;height:11px;border-radius:50%}
+  .app-tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:3px 12px;
+    font-size:.92rem;font-weight:700;line-height:1.55;color:var(--ink);background:var(--bg);
+    border:2px solid var(--app,#0ea5c6);min-height:36px}
+  .app-tag .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--app,#0ea5c6)}
+  .app-tag:hover{text-decoration:underline}
+  .card h3{margin:0 0 8px;font-size:clamp(1.2rem,5vw,1.4rem);line-height:1.45}
+  .card .point{margin:0;font-size:1.05rem;line-height:1.8}
+  .card .taiwan{margin:10px 0 0;font-size:1rem;line-height:1.75;color:var(--muted);flex:1}
+  .card .taiwan b{color:var(--ink)}
+  .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;
+    border-top:1.5px dashed var(--line);padding-top:14px}
+  .plan{border-radius:999px;padding:3px 12px;font-size:.95rem;font-weight:900;line-height:1.6;
+    border:1.5px solid currentColor}
+  .plan.free{color:#067647;background:rgba(18,183,106,.12)}
+  .plan.paid{color:#b54708;background:rgba(255,122,26,.13)}
+  @media (prefers-color-scheme: dark){
+    .plan.free{color:#5eeaa5}.plan.paid{color:#ffb26b}
+  }
+  .source-link{margin-left:auto;font-weight:900;text-decoration:none;white-space:nowrap;
+    display:inline-flex;align-items:center;min-height:44px}
+  .source-link:hover{text-decoration:underline}
+  .empty{background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);
+    padding:32px 22px;text-align:center;margin-top:28px}
+  .empty p{margin:0 0 14px;font-size:1.1rem;font-weight:700}
+  .empty[hidden]{display:none}
+
+  @media (min-width:760px){
+    .hero{border-radius:0 0 28px 28px;padding:42px 42px 34px}
+    .cards{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="date-badge">2026 年 12 月 22 日整理｜新聞日期 12/21｜6 則</span>
+    <h1>AI 應用軟體新聞互動網頁（2026-12-22）</h1>
+    <p class="trend"><b>趨勢：</b>今天的主線是「不用切換、直接做完」：Gemini 合併聊天與任務、ChatGPT Plus 聊天與工作合一，Claude 免費版換上更強模型，還能設計 3D 物件。</p>
+    <p class="conclusion"><b>結論：</b>免費就能先試兩件：Claude 免費版新模型、Gemini 匯入舊 AI 記憶；其餘多為付費或分批推送，台灣可用性逐則標明。</p>
+  </header>
+
+  <div class="controls" id="controls">
+    <div class="search-row">
+      <label class="search-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="搜尋：Google、翻譯、免費…" aria-label="搜尋新聞關鍵字">
+      </label>
+      <button class="clear-btn" id="clear" type="button">清除篩選</button>
+    </div>
+
+    <div class="filter-grid">
+      <label class="filter-field comp-field"><span>公司</span>
+        <select id="comp-select" aria-label="依軟體公司分類篩選"></select></label>
+      <label class="filter-field app-field"><span>應用</span>
+        <select id="app-select" aria-label="依應用分類篩選"></select></label>
+      <label class="filter-field access-field"><span>方案</span>
+        <select id="access-select" aria-label="依免費或付費篩選"></select></label>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </div>
+
+  <main id="list" aria-label="新聞列表"></main>
+
+  <div class="empty" id="empty" hidden>
+    <p>沒有符合的新聞。</p>
+    <button class="clear-btn" id="empty-clear" type="button">清除篩選，看全部 6 則</button>
+  </div>
+
+</div>
+
+<script>
+var CATEGORIES = [
+  { id:"live",   name:"即時語音、視訊與翻譯",       color:"#0ea5c6" },
+  { id:"daily",  name:"日常助理、個人化與智慧裝置", color:"#12b76a" },
+  { id:"office", name:"辦公與協作",                 color:"#ff7a1a" },
+  { id:"create", name:"圖片、影片、音樂與 3D 創作", color:"#7c5cff" },
+  { id:"learn",  name:"學習與內容整理",             color:"#e84e8a" }
+];
+
+var COMPANIES = [
+  { id:"google",    name:"Google",    color:"#0d3a7d" },
+  { id:"anthropic", name:"Anthropic", color:"#e8590c" },
+  { id:"openai",    name:"OpenAI",    color:"#0f9d76" },
+  { id:"meta",      name:"Meta",      color:"#0082fb" },
+  { id:"canva",     name:"Canva",     color:"#00a4cc" },
+  { id:"microsoft", name:"Microsoft", color:"#0078d4" }
+];
+
+var ACCESS = [
+  { id:"all",     name:"全部" },
+  { id:"free",    name:"免費" },
+  { id:"paid",    name:"付費" }
+];
+
+/* point 為完整功能說明，taiwan 為台灣／方案；planClass 決定短標顏色，access 對應方案篩選 */
+var NEWS = [
+  {
+    "comp": "google",
+    "soft": "Gemini",
+    "softColor": "#0d3a7d",
+    "cat": "daily",
+    "date": "12/21",
+    "title": "Gemini 可匯入 ChatGPT／Claude 的記憶與聊天紀錄",
+    "point": "Google 在 12/21 宣傳 Gemini 的搬家工具：到「設定 → 將記憶匯入 Gemini」，複製 Gemini 給的提示詞貼到舊 AI App，把它整理的偏好與記住的事實貼回來，Gemini 就能接著記住你；也能上傳從 ChatGPT 或 Claude 匯出的 ZIP 檔（最大 5GB、每天最多 5 個）匯入完整聊天紀錄，匯入的對話會出現在聊天列表並有專屬圖示，可逐則或整批刪除。限制是只搬文字，圖片、附件與專案檔不會跟著來；匯入的對話會存進 Gemini 活動紀錄並可能用於改進服務，介意的人要先到歷史紀錄控制裡關掉模型訓練。工具其實今年 3 月就開始推送，這次是官方再次宣傳提醒。",
+    "taiwan": "免費，限年滿 18 歲的個人 Google 帳號（工作、學校帳號不行），並需開啟個人化；報導列出的不支援地區是歐洲經濟區、瑞士與英國，未列台灣，台灣用戶可到設定裡查看是否出現。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "Gadgets 360 報導",
+    "url": "https://www.gadgets360.com/ai/news/google-gemini-users-can-now-transfer-chat-history-from-other-ai-apps-12494750/amp"
+  },
+  {
+    "comp": "google",
+    "soft": "Gemini",
+    "softColor": "#0d3a7d",
+    "cat": "daily",
+    "date": "12/21",
+    "title": "Gemini 網頁版開始合併「聊天」與「任務」模式",
+    "point": "Gemini 網頁版開始把原本分開的 Chat（聊天）與 Task（任務）模式合併：部分用戶已看到通知「聊天和任務現在在同一個地方，不必再切換，直接問，Gemini 會處理」，由 Gemini 自己判斷這次是要快速回答還是要執行多步驟任務。不同專案仍可開不同對話，不像 Agent 分頁只有一條持續對話；想自己控制的人，仍可在設定裡手動選模式，任務也能選模型與思考等級。10 月才推出的雙按鈕不到兩個月就開始收掉，顯示 Google 想讓使用者少做選擇。",
+    "taiwan": "目前只知網頁版分批推送中，推送範圍、手機版時間與方案限制 Google 都未公布，台灣是否已輪到不確定；打開 Gemini 網頁版看模式切換是否消失即可確認。先歸免費類（未見付費限制的報導）。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "Android Authority 報導",
+    "url": "https://mobile.androidauthority.com/google-gemini-chat-task-modes-merge-3748668/"
+  },
+  {
+    "comp": "anthropic",
+    "soft": "Claude",
+    "softColor": "#e8590c",
+    "cat": "daily",
+    "date": "12/21",
+    "title": "Claude Sonnet 5.6 成免費版預設，付費版假期額度最高 2 倍",
+    "point": "Anthropic 在 12/21 推出 Claude Opus 5.6 與 Sonnet 5.6，價格與上一代相同。對一般使用者最有感的是：Sonnet 5.6 直接成為免費版的預設模型，不用付費就能用上新一代的寫作、分析與程式能力；Opus 5.6 則在所有付費方案上線，擅長複雜分析、看懂密集圖表與長時間任務。另外 12/21 到 2027/1/3 假期期間，符合資格的 Pro、Max、Ultra、Team 與 Enterprise 帳號使用額度最高加倍。要注意新模型的安全限制更嚴，涉及生物、資安、密碼學等請求可能被轉到舊模型或拒絕，偶爾可能誤擋正常問題。",
+    "taiwan": "Anthropic 說所有平台同日上線，未列排除地區；台灣免費用戶打開 Claude 即可確認預設模型是否已換成 Sonnet 5.6，假期加倍額度以帳號實際顯示為準。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "MacRumors 報導",
+    "url": "https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/"
+  },
+  {
+    "comp": "anthropic",
+    "soft": "Claude 3D Builds",
+    "softColor": "#e8590c",
+    "cat": "create",
+    "date": "12/21",
+    "title": "Claude 3D Builds：用說的設計可 3D 列印的物件（beta）",
+    "point": "Claude 新增 3D Builds：用文字描述想做的東西（例如合尺寸的收納盒、會動的玩具、鳥屋），或附上照片、草圖、CAD 檔並寫明關鍵尺寸與製作方式，Claude 就會建出 3D 模型；你可以在對話裡要求修改、直接在設計上留言標記、調整尺寸，還能先在模擬裡試推、試拉看它怎麼動，最後下載檔案送 3D 列印或照零件清單與組裝步驟自己做，不需要 CAD 經驗。在聊天裡說「用 3D Builds」或從 artifacts 選單新增即可開始。每次設計耗的額度比一般聊天多，模擬通過也不保證實物一定牢固，承重或安全相關物件仍要自己驗證；武器與版權角色會被拒絕。",
+    "taiwan": "beta 限 Pro、Max、Ultra 付費方案，官方未列國家限制，台灣付費用戶可直接在 Claude 裡試；介面按鈕為英文，但可用中文對話描述。",
+    "plan": "付費",
+    "planClass": "paid",
+    "access": [
+      "paid"
+    ],
+    "source": "Claude 官方公告",
+    "url": "https://claude.com/resources/articles/claude-3d-builds"
+  },
+  {
+    "comp": "openai",
+    "soft": "ChatGPT",
+    "softColor": "#0f9d76",
+    "cat": "office",
+    "date": "12/21",
+    "title": "ChatGPT Plus 聊天與工作合一，不必再切分頁",
+    "point": "OpenAI 在 12/21 更新說明：ChatGPT Plus 用戶現在可在同一個對話裡同時用 Chat（聊天）與 Work（工作），網頁、手機與桌面版都適用，不再有分批推送的但書。你可以在一條對話裡從問問題直接接著做多步驟任務，例如比較幾份提案再做成簡報，不必換到另一個分頁。要注意自動切到較高推理等級的步驟會扣共用的 ChatGPT 與 Codex 額度，可在「設定 → 用量」查看剩餘額度；不想被自動扣額度，可在設定裡關閉 Higher Intelligence。",
+    "taiwan": "Plus 為付費方案；官方說明未列地區限制，台灣 Plus 用戶以帳號實際介面為準，若還看到分開的 Chat／Work 分頁，可能是 App 尚未更新。",
+    "plan": "付費",
+    "planClass": "paid",
+    "access": [
+      "paid"
+    ],
+    "source": "OpenAI 官方說明",
+    "url": "https://help.openai.com/en/articles/11752874-chatgpt-agent"
+  },
+  {
+    "comp": "microsoft",
+    "soft": "Microsoft Copilot",
+    "softColor": "#0078d4",
+    "cat": "daily",
+    "date": "12/21",
+    "title": "Copilot Windows 版新介面先給 Insider 測試者",
+    "point": "Microsoft 開始向 Windows Insider 測試者推送 Copilot for Windows 新版：介面改版，新增側邊面板集中顯示所有與 Copilot 的對話，找舊對話不用再翻頁；同時換成原生 XAML App，開啟與操作應更順。測試者可從 Microsoft Store 下載更新。一般用戶目前還拿不到這個版本，要等正式推送；想搶先的人可加入 Windows Insider，但測試版可能不穩定，工作電腦不建議貿然加入。",
+    "taiwan": "僅限 Windows Insider 測試者，官方未公布台灣正式推送時間；台灣一般用戶先不用動作，等 Microsoft Store 出現正式更新即可。一般 Copilot 聊天免費（有額度限制）。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "Gadgets 360 報導",
+    "url": "https://turbo.gadgets360.com/en/apps/copilot-for-windows-update-features-availability-microsoft-store-7852478?utm_source=website&utm_medium=content&utm_campaign=gadgets360turbo"
+  }
+];
+
+var state = { comp:"all", app:"all", access:"all", q:"" };
+
+function catById(id){ for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===id) return CATEGORIES[i]; }
+function compById(id){ for (var i=0;i<COMPANIES.length;i++) if (COMPANIES[i].id===id) return COMPANIES[i]; }
+function countComp(id){ return NEWS.filter(function(n){return n.comp===id;}).length; }
+function countCat(id){ return NEWS.filter(function(n){return n.cat===id;}).length; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function buildSelect(el, items, key){
+  items.forEach(function(item){
+    var opt = document.createElement("option");
+    opt.value = item.id;
+    opt.textContent = item.name + (item.count!=null ? "（"+item.count+"）" : "");
+    el.appendChild(opt);
+  });
+  el.value = state[key];
+  el.addEventListener("change", function(){ state[key]=el.value; render(); });
+}
+buildSelect(document.getElementById("comp-select"),
+  [{id:"all", name:"全部公司", count:NEWS.length}].concat(
+    COMPANIES.map(function(c){ return {id:c.id, name:c.name, count:countComp(c.id)}; })), "comp");
+buildSelect(document.getElementById("app-select"),
+  [{id:"all", name:"全部應用", count:NEWS.length}].concat(
+    CATEGORIES.map(function(c){ return {id:c.id, name:c.name, count:countCat(c.id)}; })), "app");
+buildSelect(document.getElementById("access-select"),
+  [{id:"all", name:"全部方案"}].concat(ACCESS.slice(1)), "access");
+
+function syncSelects(){
+  document.getElementById("comp-select").value = state.comp;
+  document.getElementById("app-select").value = state.app;
+  document.getElementById("access-select").value = state.access;
+}
+
+function matches(n){
+  if (state.comp!=="all" && n.comp!==state.comp) return false;
+  if (state.app!=="all" && n.cat!==state.app) return false;
+  if (state.access!=="all" && n.access.indexOf(state.access)===-1) return false;
+  if (state.q){
+    var accessNames = n.access.map(function(id){
+      for (var i=0;i<ACCESS.length;i++) if (ACCESS[i].id===id) return ACCESS[i].name;
+      return "";
+    }).join(" ");
+    var hay = (n.title+" "+n.point+" "+n.taiwan+" "+n.plan+" "+n.date+" "+n.source+" "+
+      compById(n.comp).name+" "+n.soft+" "+catById(n.cat).name+" "+accessNames).toLowerCase();
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i=0;i<terms.length;i++) if (hay.indexOf(terms[i])===-1) return false;
+  }
+  return true;
+}
+
+function render(){
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  var shown = 0;
+  COMPANIES.forEach(function(c){
+    var items = NEWS.filter(function(n){ return n.comp===c.id && matches(n); });
+    if (!items.length) return;
+    shown += items.length;
+
+    var head = document.createElement("div");
+    head.className = "comp-heading";
+    head.innerHTML = '<span class="dot" style="background:'+c.color+'"></span><h2>'+esc(c.name)+
+      '</h2><span class="n">'+items.length+' 則</span>';
+    list.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "cards";
+    items.forEach(function(n){
+      var appCat = catById(n.cat);
+      var card = document.createElement("article");
+      card.className = "card";
+      card.style.setProperty("--comp", c.color);
+      card.innerHTML =
+        '<div class="card-meta"><span class="date-chip">'+esc(n.date)+'</span>'+
+        '<span class="soft-tag"><span class="dot" style="background:'+n.softColor+'" aria-hidden="true"></span>'+esc(n.soft)+'</span>'+
+        '<button type="button" class="app-tag" style="--app:'+appCat.color+'" '+
+          'aria-label="只看應用分類：'+esc(appCat.name)+'" title="點一下只看這個應用分類">'+
+          '<span class="dot" aria-hidden="true"></span>'+esc(appCat.name)+'</button></div>' +
+        '<h3>'+esc(n.title)+'</h3>' +
+        '<p class="point">'+esc(n.point)+'</p>' +
+        '<p class="taiwan"><b>台灣／方案：</b>'+esc(n.taiwan)+'</p>' +
+        '<div class="card-foot"><span class="plan '+n.planClass+'">'+esc(n.plan)+'</span>' +
+        '<a class="source-link" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.source)+' ↗</a></div>';
+      card.querySelector(".app-tag").addEventListener("click", function(){
+        state.app = n.cat; syncSelects(); render();
+        document.getElementById("controls").scrollIntoView({behavior:"smooth"});
+      });
+      grid.appendChild(card);
+    });
+    list.appendChild(grid);
+  });
+
+  document.getElementById("empty").hidden = shown>0;
+  document.getElementById("result-count").innerHTML =
+    "顯示 <b>"+shown+"</b> ／ "+NEWS.length+" 則";
+}
+
+document.getElementById("search").addEventListener("input", function(e){
+  state.q = e.target.value.trim(); render();
+});
+function clearAll(){
+  state = { comp:"all", app:"all", access:"all", q:"" };
+  document.getElementById("search").value = "";
+  syncSelects(); render();
+}
+document.getElementById("clear").addEventListener("click", clearAll);
+document.getElementById("empty-clear").addEventListener("click", clearAll);
+
+render();
+</script>
+</body>
+</html>
