@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 應用軟體新聞互動網頁（2026-12-24）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#082452; --navy2:#0d3a7d; --ink:#14233d; --muted:#52637d;
+    --bg:#eaf0f9; --card:#ffffff; --line:#cfdaec;
+    --yellow:#ffd23f; --green:#12b76a; --orange:#ff7a1a;
+    --shadow:0 8px 24px rgba(8,36,82,.10); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#eef4ff; --muted:#b7c5dc; --bg:#071426; --card:#10233f; --line:#27436b;
+      --shadow:0 8px 24px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:18px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  a{color:var(--navy2)}
+  @media (prefers-color-scheme: dark){ a{color:#8fc1ff} }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- 頁首：標題、日期、趨勢、結論 ---------- */
+  .hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#fff;
+    margin:0 -18px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
+    border:34px solid rgba(255,210,63,.25)}
+  .hero>*{position:relative;z-index:1}
+  .date-badge{display:inline-block;background:var(--yellow);color:#231a00;font-weight:900;
+    font-size:1rem;line-height:1.5;padding:8px 14px;border-radius:12px;max-width:100%}
+  .hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,7vw,3rem);
+    line-height:1.25;margin:18px 0 12px}
+  .hero h1 .hl{color:var(--yellow)}
+  .trend{font-size:1.12rem;line-height:1.75;margin:0;color:#dbe7fb;max-width:44em}
+  .trend b{color:#fff}
+  .conclusion{margin:16px 0 0;background:rgba(255,210,63,.16);border:2px solid var(--yellow);
+    border-radius:14px;padding:12px 16px;font-size:1.08rem;font-weight:700;line-height:1.75;max-width:46em}
+  .conclusion b{color:var(--yellow)}
+
+  /* ---------- 篩選 ---------- */
+  .controls{background:var(--bg);padding:18px 0 12px;border-bottom:2px solid var(--line)}
+  @media (min-width:900px){ .controls{position:sticky;top:0;z-index:20} }
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-box{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);
+    border:2px solid var(--line);border-radius:14px;padding:0 14px}
+  .search-box:focus-within{border-color:var(--navy2)}
+  .search-box svg{flex:none}
+  .search-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+    min-height:50px;font-size:1.05rem;outline:none}
+  .clear-btn{background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:0 18px;font-weight:700;color:var(--ink)}
+  .filter-grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr 1fr;
+    grid-template-areas:"comp access" "app app"}
+  .comp-field{grid-area:comp} .app-field{grid-area:app} .access-field{grid-area:access}
+  .filter-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .filter-field span{font-weight:900;font-size:.95rem;line-height:1.4}
+  .filter-field select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;
+    background-color:var(--card);color:var(--ink);padding:0 38px 0 14px;font-weight:700;
+    appearance:none;-webkit-appearance:none;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%2352637d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center}
+  .filter-field select:focus{border-color:var(--navy2);outline:none}
+  @media (min-width:760px){
+    .filter-grid{grid-template-columns:1fr 1.4fr 1fr;grid-template-areas:"comp app access"}
+  }
+  .result-count{font-weight:900;margin:14px 0 0}
+  .result-count b{color:var(--orange);font-size:1.25rem}
+
+  /* ---------- 卡片 ---------- */
+  .comp-heading{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+  .comp-heading .dot{flex:none;width:20px;height:20px;border-radius:6px}
+  .comp-heading h2{margin:0;font-size:clamp(1.45rem,5.5vw,1.9rem);line-height:1.35}
+  .comp-heading .n{color:var(--muted);font-weight:700;white-space:nowrap}
+  .cards{display:grid;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 20px 16px;border-top:7px solid var(--comp,#0ea5c6);
+    display:flex;flex-direction:column}
+  .card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .date-chip{background:var(--navy);color:#fff;font-weight:900;border-radius:999px;
+    padding:3px 12px;font-size:.95rem;line-height:1.55}
+  .soft-tag{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.98rem;line-height:1.55}
+  .soft-tag .dot{flex:none;width:11px;height:11px;border-radius:50%}
+  .app-tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:3px 12px;
+    font-size:.92rem;font-weight:700;line-height:1.55;color:var(--ink);background:var(--bg);
+    border:2px solid var(--app,#0ea5c6);min-height:36px}
+  .app-tag .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--app,#0ea5c6)}
+  .app-tag:hover{text-decoration:underline}
+  .card h3{margin:0 0 8px;font-size:clamp(1.2rem,5vw,1.4rem);line-height:1.45}
+  .card .point{margin:0;font-size:1.05rem;line-height:1.8}
+  .card .taiwan{margin:10px 0 0;font-size:1rem;line-height:1.75;color:var(--muted);flex:1}
+  .card .taiwan b{color:var(--ink)}
+  .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;
+    border-top:1.5px dashed var(--line);padding-top:14px}
+  .plan{border-radius:999px;padding:3px 12px;font-size:.95rem;font-weight:900;line-height:1.6;
+    border:1.5px solid currentColor}
+  .plan.free{color:#067647;background:rgba(18,183,106,.12)}
+  .plan.paid{color:#b54708;background:rgba(255,122,26,.13)}
+  @media (prefers-color-scheme: dark){
+    .plan.free{color:#5eeaa5}.plan.paid{color:#ffb26b}
+  }
+  .source-link{margin-left:auto;font-weight:900;text-decoration:none;white-space:nowrap;
+    display:inline-flex;align-items:center;min-height:44px}
+  .source-link:hover{text-decoration:underline}
+  .empty{background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);
+    padding:32px 22px;text-align:center;margin-top:28px}
+  .empty p{margin:0 0 14px;font-size:1.1rem;font-weight:700}
+  .empty[hidden]{display:none}
+
+  @media (min-width:760px){
+    .hero{border-radius:0 0 28px 28px;padding:42px 42px 34px}
+    .cards{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="date-badge">2026 年 12 月 24 日整理｜新聞日期 12/18–12/23｜5 則</span>
+    <h1>AI 應用軟體新聞互動網頁（2026-12-24）</h1>
+    <p class="trend"><b>趨勢：</b>今天的重點是「接得更順、也管得更嚴」：Gemini 可選思考深度、ChatGPT 對話進到 Office 文件、Claude 小工具能看能聽；同時 Claude 新防護擋下進階數學，ChatGPT 也公告 Intel Mac 支援將結束。</p>
+    <p class="conclusion"><b>結論：</b>5 則都與免費版有關：先看 Gemini 有沒有延伸思考、Office 裡的 ChatGPT 是否已同步歷史；用 Intel Mac 的人記下 2027/1/15 這個日期。</p>
+  </header>
+
+  <div class="controls" id="controls">
+    <div class="search-row">
+      <label class="search-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="搜尋：Google、翻譯、免費…" aria-label="搜尋新聞關鍵字">
+      </label>
+      <button class="clear-btn" id="clear" type="button">清除篩選</button>
+    </div>
+
+    <div class="filter-grid">
+      <label class="filter-field comp-field"><span>公司</span>
+        <select id="comp-select" aria-label="依軟體公司分類篩選"></select></label>
+      <label class="filter-field app-field"><span>應用</span>
+        <select id="app-select" aria-label="依應用分類篩選"></select></label>
+      <label class="filter-field access-field"><span>方案</span>
+        <select id="access-select" aria-label="依免費或付費篩選"></select></label>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </div>
+
+  <main id="list" aria-label="新聞列表"></main>
+
+  <div class="empty" id="empty" hidden>
+    <p>沒有符合的新聞。</p>
+    <button class="clear-btn" id="empty-clear" type="button">清除篩選，看全部 5 則</button>
+  </div>
+
+</div>
+
+<script>
+var CATEGORIES = [
+  { id:"live",   name:"即時語音、視訊與翻譯",       color:"#0ea5c6" },
+  { id:"daily",  name:"日常助理、個人化與智慧裝置", color:"#12b76a" },
+  { id:"office", name:"辦公與協作",                 color:"#ff7a1a" },
+  { id:"create", name:"圖片、影片、音樂與 3D 創作", color:"#7c5cff" },
+  { id:"learn",  name:"學習與內容整理",             color:"#e84e8a" }
+];
+
+var COMPANIES = [
+  { id:"google",    name:"Google",    color:"#0d3a7d" },
+  { id:"anthropic", name:"Anthropic", color:"#e8590c" },
+  { id:"openai",    name:"OpenAI",    color:"#0f9d76" },
+  { id:"meta",      name:"Meta",      color:"#0082fb" },
+  { id:"canva",     name:"Canva",     color:"#00a4cc" },
+  { id:"microsoft", name:"Microsoft", color:"#0078d4" }
+];
+
+var ACCESS = [
+  { id:"all",     name:"全部" },
+  { id:"free",    name:"免費" },
+  { id:"paid",    name:"付費" }
+];
+
+/* point 為完整功能說明，taiwan 為台灣／方案；planClass 決定短標顏色，access 對應方案篩選 */
+var NEWS = [
+  {
+    "comp": "google",
+    "soft": "Gemini",
+    "softColor": "#0d3a7d",
+    "cat": "daily",
+    "date": "12/23",
+    "title": "Google Gemini 新增「Extended」延伸思考：難題可讓它多想一點",
+    "point": "Google 在 12/23 開始把 Gemini 的思考等級推到網頁、Android 與 iOS：在模型設定裡除了日常快速回答的標準模式，多了「Extended Thinking（延伸思考）」，適合複雜、多步驟的問題，例如規劃行程要同時考慮預算與交通、分析一份長文件、或解需要推理的題目，它會花更多時間分析再回答。簡單問題用標準模式就好，速度快也不浪費額度；延伸思考回答較慢，遇到真正難的問題再切換。報導指免費與付費用戶都能用標準與延伸兩種模式，分批推送中，設定位置在模型選單裡；也有付費用戶反映模型與思考設定偶爾會自動跳回，Google 尚未宣布修復，選完可留意有沒有被改掉。",
+    "taiwan": "分批推送中，台灣是否已輪到你的帳號不確定，請打開 Gemini 的模型設定看有沒有思考等級選項。免費版也能用，歸免費。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "Gadgets 360 報導",
+    "url": "https://turbo.gadgets360.com/en/ai/google-gemini-thinking-levels-extended-rolls-out-to-platforms-ios-android-browser-11586023?utm_source=website&utm_medium=content&utm_campaign=gadgets360turbo"
+  },
+  {
+    "comp": "openai",
+    "soft": "ChatGPT",
+    "softColor": "#0f9d76",
+    "cat": "office",
+    "date": "12/22",
+    "title": "ChatGPT 進 Word／Excel／PowerPoint：對話歷史跨裝置同步",
+    "point": "OpenAI 在 12/22 更新 ChatGPT 的 Microsoft Office 外掛：Word、Excel、PowerPoint 裡的新對話會同步到你的 ChatGPT 歷史紀錄，所以你在手機上先聊的預算、報告或簡報構想，回到電腦打開文件就能在側邊欄接著聊，反過來在文件裡開始的對話也會出現在手機與網頁版，不用再複製貼上。同時加入技能、插件與智慧建議提示，Word 與 PowerPoint 還能用你的帳號記憶（例如慣用寫法）；要注意 Excel 對話目前還不能用記憶，Google Sheets 外掛也不在這次同步範圍，舊版外掛的對話留在原裝置、不會搬過來。安裝方式是在 Office 的「常用→增益集」搜尋 ChatGPT，一個外掛三個軟體共用，登入同一個 ChatGPT 帳號即可。",
+    "taiwan": "所有方案含免費版都能用，分批推送中；台灣用戶以 Office 裡實際出現的新版外掛為準，公司或學校帳號可能要管理員先開啟。歸免費。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "9to5Mac 報導",
+    "url": "https://9to5mac.com/2026/12/22/chatgpt-microsoft-office-shared-history/"
+  },
+  {
+    "comp": "anthropic",
+    "soft": "Claude Artifacts",
+    "softColor": "#e8590c",
+    "cat": "create",
+    "date": "12/22",
+    "title": "Claude 小工具能用相機與麥克風：做會跟著你動的互動作品",
+    "point": "Anthropic 在 12/22 宣布，Claude 在對話旁邊做出的小工具（Artifacts）現在可以要求使用你的相機與麥克風，做出跟著身體動作玩的遊戲、聽你說話回應的介面、或隨音樂變化的畫面。用法是在網頁或桌面版請 Claude 做一個需要相機或麥克風的小工具，執行時它會先跳出請求，你同意才會開啟；權限是逐個小工具給的，同意一個遊戲不代表其他小工具也能用，瀏覽器與電腦系統的權限設定也仍然有效。要注意官方還沒說明影像與聲音在哪裡處理、保存多久，建議只同意你自己做或信任的小工具，不明來源的就拒絕；手機版未提及。",
+    "taiwan": "網頁與桌面版、所有方案含免費版都能用，企業版需管理員先開啟；台灣帳號以實際出現的權限請求為準。歸免費。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "Anthropic 官方公告整理",
+    "url": "https://gptonline.ai/claude-artifacts-camera-microphone-access/"
+  },
+  {
+    "comp": "anthropic",
+    "soft": "Claude",
+    "softColor": "#e8590c",
+    "cat": "learn",
+    "date": "12/23",
+    "title": "Claude 新版數學防護太嚴：進階數學可能被轉給舊模型",
+    "point": "Claude Opus 5.6 與 Sonnet 5.6 在 12/21 推出後，12/23 有數學研究者反映新防護擋下大量數學問題：因為密碼學、數論、複雜度理論、量子演算法等研究可能被用來找加密弱點，Anthropic 把這類問題自動轉給舊版 Opus 5.5／Sonnet 5.5 回答，並會顯示提示；有測試者說競賽與研究數學題約一半被擋或轉走。對一般使用者來說，學校作業、日常計算與一般程式問題官方說應照常運作，不用擔心；但如果你問進階數學時發現回答換了模型或被拒絕，就是這個防護在作用，可改選 5.5 模型直接問。Anthropic 承認防護一開始偏嚴，說會盡快減少誤擋，但未給時間表。",
+    "taiwan": "Sonnet 5.6 是免費版預設模型，所以免費用戶也可能遇到轉模型提示；Opus 5.6 屬付費方案。歸免費（免費版也會受影響）。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "The Verge 報導整理",
+    "url": "https://whatisagenticai.net/blog/claude-refusing-math/"
+  },
+  {
+    "comp": "openai",
+    "soft": "ChatGPT",
+    "softColor": "#0f9d76",
+    "cat": "daily",
+    "date": "12/18 公告",
+    "title": "ChatGPT 將停止支援 Intel Mac：2027/1/15 起只支援 Apple 晶片",
+    "point": "OpenAI 在 12/18 的更新說明公告，2027 年 1 月 15 日起，ChatGPT 桌面 App 將結束對 Intel 處理器 Mac 的官方支援，舊版 ChatGPT Classic 也將在 2027 年 1 月 30 日退役。已安裝的 App 不會被停用，之後可能還有更新，但官方不保證相容性與修復。檢查方法：點左上角蘋果選單「關於這台 Mac」看處理器；如果是 Apple 晶片（M1 以上）卻裝到 Intel 版 App，重新下載原生版即可，不用換電腦；如果是 Intel Mac，之後建議改用瀏覽器版 ChatGPT，或規劃換機。Windows 版不受影響。",
+    "taiwan": "台灣用戶同樣適用這個日期；免費與付費方案都受影響，先檢查自己的 Mac 處理器類型。歸免費。",
+    "plan": "免費",
+    "planClass": "free",
+    "access": [
+      "free"
+    ],
+    "source": "OpenAI 官方說明",
+    "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
+  }
+];
+
+var state = { comp:"all", app:"all", access:"all", q:"" };
+
+function catById(id){ for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===id) return CATEGORIES[i]; }
+function compById(id){ for (var i=0;i<COMPANIES.length;i++) if (COMPANIES[i].id===id) return COMPANIES[i]; }
+function countComp(id){ return NEWS.filter(function(n){return n.comp===id;}).length; }
+function countCat(id){ return NEWS.filter(function(n){return n.cat===id;}).length; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function buildSelect(el, items, key){
+  items.forEach(function(item){
+    var opt = document.createElement("option");
+    opt.value = item.id;
+    opt.textContent = item.name + (item.count!=null ? "（"+item.count+"）" : "");
+    el.appendChild(opt);
+  });
+  el.value = state[key];
+  el.addEventListener("change", function(){ state[key]=el.value; render(); });
+}
+buildSelect(document.getElementById("comp-select"),
+  [{id:"all", name:"全部公司", count:NEWS.length}].concat(
+    COMPANIES.map(function(c){ return {id:c.id, name:c.name, count:countComp(c.id)}; })), "comp");
+buildSelect(document.getElementById("app-select"),
+  [{id:"all", name:"全部應用", count:NEWS.length}].concat(
+    CATEGORIES.map(function(c){ return {id:c.id, name:c.name, count:countCat(c.id)}; })), "app");
+buildSelect(document.getElementById("access-select"),
+  [{id:"all", name:"全部方案"}].concat(ACCESS.slice(1)), "access");
+
+function syncSelects(){
+  document.getElementById("comp-select").value = state.comp;
+  document.getElementById("app-select").value = state.app;
+  document.getElementById("access-select").value = state.access;
+}
+
+function matches(n){
+  if (state.comp!=="all" && n.comp!==state.comp) return false;
+  if (state.app!=="all" && n.cat!==state.app) return false;
+  if (state.access!=="all" && n.access.indexOf(state.access)===-1) return false;
+  if (state.q){
+    var accessNames = n.access.map(function(id){
+      for (var i=0;i<ACCESS.length;i++) if (ACCESS[i].id===id) return ACCESS[i].name;
+      return "";
+    }).join(" ");
+    var hay = (n.title+" "+n.point+" "+n.taiwan+" "+n.plan+" "+n.date+" "+n.source+" "+
+      compById(n.comp).name+" "+n.soft+" "+catById(n.cat).name+" "+accessNames).toLowerCase();
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i=0;i<terms.length;i++) if (hay.indexOf(terms[i])===-1) return false;
+  }
+  return true;
+}
+
+function render(){
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  var shown = 0;
+  COMPANIES.forEach(function(c){
+    var items = NEWS.filter(function(n){ return n.comp===c.id && matches(n); });
+    if (!items.length) return;
+    shown += items.length;
+
+    var head = document.createElement("div");
+    head.className = "comp-heading";
+    head.innerHTML = '<span class="dot" style="background:'+c.color+'"></span><h2>'+esc(c.name)+
+      '</h2><span class="n">'+items.length+' 則</span>';
+    list.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "cards";
+    items.forEach(function(n){
+      var appCat = catById(n.cat);
+      var card = document.createElement("article");
+      card.className = "card";
+      card.style.setProperty("--comp", c.color);
+      card.innerHTML =
+        '<div class="card-meta"><span class="date-chip">'+esc(n.date)+'</span>'+
+        '<span class="soft-tag"><span class="dot" style="background:'+n.softColor+'" aria-hidden="true"></span>'+esc(n.soft)+'</span>'+
+        '<button type="button" class="app-tag" style="--app:'+appCat.color+'" '+
+          'aria-label="只看應用分類：'+esc(appCat.name)+'" title="點一下只看這個應用分類">'+
+          '<span class="dot" aria-hidden="true"></span>'+esc(appCat.name)+'</button></div>' +
+        '<h3>'+esc(n.title)+'</h3>' +
+        '<p class="point">'+esc(n.point)+'</p>' +
+        '<p class="taiwan"><b>台灣／方案：</b>'+esc(n.taiwan)+'</p>' +
+        '<div class="card-foot"><span class="plan '+n.planClass+'">'+esc(n.plan)+'</span>' +
+        '<a class="source-link" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.source)+' ↗</a></div>';
+      card.querySelector(".app-tag").addEventListener("click", function(){
+        state.app = n.cat; syncSelects(); render();
+        document.getElementById("controls").scrollIntoView({behavior:"smooth"});
+      });
+      grid.appendChild(card);
+    });
+    list.appendChild(grid);
+  });
+
+  document.getElementById("empty").hidden = shown>0;
+  document.getElementById("result-count").innerHTML =
+    "顯示 <b>"+shown+"</b> ／ "+NEWS.length+" 則";
+}
+
+document.getElementById("search").addEventListener("input", function(e){
+  state.q = e.target.value.trim(); render();
+});
+function clearAll(){
+  state = { comp:"all", app:"all", access:"all", q:"" };
+  document.getElementById("search").value = "";
+  syncSelects(); render();
+}
+document.getElementById("clear").addEventListener("click", clearAll);
+document.getElementById("empty-clear").addEventListener("click", clearAll);
+
+render();
+</script>
+</body>
+</html>
